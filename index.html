@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis deseos 2027 · Instituto Mussas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --petroleo: #004e59;
+      --petroleo-oscuro: #00353d;
+      --fucsia: #e6007e;
+      --fucsia-suave: #ffebf5;
+      --blanco: #ffffff;
+      --texto: #1e293b;
+      --gris: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, var(--petroleo) 0%, var(--petroleo-oscuro) 100%);
+      color: var(--texto);
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: var(--blanco);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: linear-gradient(90deg, var(--fucsia), #ff4da6, var(--petroleo));
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--fucsia-suave);
+      color: var(--fucsia);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: var(--petroleo-oscuro);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--gris);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--petroleo);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--fucsia);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--petroleo-oscuro);
+      margin: 22px 0 12px;
+    }
+
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      background: #fafafa;
+    }
+
+    .wish-item:hover {
+      border-color: #f8b4d9;
+    }
+
+    .wish-item.selected {
+      border-color: var(--fucsia);
+      background: var(--fucsia-suave);
+    }
+
+    .wish-item input {
+      display: none;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: transparent;
+      transition: all 0.2s ease;
+      background: var(--blanco);
+    }
+
+    .wish-item.selected .check-circle {
+      background: var(--fucsia);
+      border-color: var(--fucsia);
+      color: var(--blanco);
+    }
+
+    .wish-text {
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: var(--texto);
+      font-weight: 500;
+    }
+
+    .extra-box {
+      background: #f0f9fa;
+      border: 1px dashed var(--petroleo);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .extra-box p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--petroleo);
+      margin-bottom: 10px;
+    }
+
+    .extra-box input {
+      background: var(--blanco);
+      margin-bottom: 8px;
+    }
+
+    .extra-box input:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--fucsia);
+      color: var(--blanco);
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(230, 0, 126, 0.3);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Pantalla final */
+    #result-screen {
+      display: none;
+      text-align: center;
+      padding: 10px 0 4px;
+    }
+
+    .celebration-icon {
+      font-size: 46px;
+      margin-bottom: 8px;
+    }
+
+    .quote-box {
+      background: #f0f9fa;
+      border-left: 4px solid var(--fucsia);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--petroleo-oscuro);
+      margin: 18px 0;
+    }
+
+    .summary-box {
+      background: #fafafa;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .summary-box h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--fucsia);
+      margin-bottom: 8px;
+    }
+
+    .summary-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--texto);
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #25D366;
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+      margin-bottom: 12px;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: none;
+      color: var(--gris);
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- FORMULARIO -->
+    <div id="form-screen">
+      <span class="badge">✨ Camino a los 20 años</span>
+      <h1>Mis deseos para este 2027 son:</h1>
+      <p class="subtitle">Elegí los objetivos que querés cumplir este año en Mussas. Al finalizar, vas a poder guardar tu lista en tu WhatsApp para revisarla en diciembre.</p>
+
+      <div class="field">
+        <label for="nombre">Tu nombre y apellido</label>
+        <input type="text" id="nombre" placeholder="Ej: Martina López" required>
+      </div>
+
+      <div class="field">
+        <label for="grupo">Tu grupo o clase</label>
+        <input type="text" id="grupo" placeholder="Ej: Jazz Juvenil / Infantil / +40" required>
+      </div>
+
+      <div class="section-title">Tocá para elegir tus deseos:</div>
+      <div class="wishes-list" id="wishes-container">
+        <label class="wish-item">
+          <input type="checkbox" value="Lograr un battement más alto y controlado">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">Lograr un battement más alto y controlado.</span>
+        </label>
+        <label class="wish-item">
+          <input type="checkbox" value="Clavar una pirueta doble (o triple) con eje firme">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">Clavar una pirueta doble (o triple) con eje firme.</span>
+        </label>
+        <label class="wish-item">
+          <input type="checkbox" value="Bajar un poquito más en split / grand écart o arco">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">Bajar un poquito más en split / grand écart o arco.</span>
+        </label>
+        <label class="wish-item">
+          <input type="checkbox" value="Animarme a bailar más libre, conectando con la mirada y el disfrute">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">Animarme a bailar más libre, conectando con la mirada y el disfrute.</span>
+        </label>
+        <label class="wish-item">
+          <input type="checkbox" value="No faltar a clases y entrenar con foco cada semana">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">No faltar a clases y entrenar con foco cada semana.</span>
+        </label>
+        <label class="wish-item">
+          <input type="checkbox" value="Animarme a una coreo, ritmo o desafío nuevo que antes me daba miedo">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">Animarme a una coreo, ritmo o desafío nuevo que antes me daba miedo.</span>
+        </label>
+        <label class="wish-item">
+          <input type="checkbox" value="Disfrutar a pleno cada ensayo y brillar en la Muestra N° 20">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">Disfrutar a pleno cada ensayo y brillar en la Muestra N° 20.</span>
+        </label>
+        <label class="wish-item">
+          <input type="checkbox" value="Seguir compartiendo risas, apoyo y energía linda con mi grupo">
+          <span class="check-circle">✓</span>
+          <span class="wish-text">Seguir compartiendo risas, apoyo y energía linda con mi grupo.</span>
+        </label>
+      </div>
+
+      <div class="extra-box">
+        <p>¿Querés sumar hasta 2 deseos extras? (Opcional)</p>
+        <input type="text" id="extra1" placeholder="Deseo extra 1...">
+        <input type="text" id="extra2" placeholder="Deseo extra 2...">
+      </div>
+
+      <button class="btn-primary" id="submit-btn" onclick="guardarDeseos()">✨ Guardar mis deseos 2027</button>
+    </div>
+
+    <!-- PANTALLA FINAL MOTIVADORA -->
+    <div id="result-screen">
+      <div class="celebration-icon">🎉💗</div>
+      <h1>¡Lista guardada!</h1>
+      <div class="quote-box">
+        <strong>¡Qué hermoso que te animes a soñar en grande para este 2027!</strong><br><br>
+        Recordá que cada gran logro en la danza empieza en el salón, ensayo tras ensayo, disfrutando el proceso y sin dejar de creer en vos.<br><br>
+        ¡Guardá tu lista en WhatsApp para leerla en diciembre! Nos vemos en el salón para seguir bailando y <strong>festejar juntas estos 20 años de Mussas</strong>.<br>
+        <span style="display:block; margin-top:8px; color:#e6007e; font-weight:600;">— Con todo el cariño, La Seño Ani y el equipo Mussas</span>
+      </div>
+
+      <div class="summary-box">
+        <h3>Tus deseos elegidos:</h3>
+        <ul id="summary-list"></ul>
+      </div>
+
+      <a id="wa-link" href="#" target="_blank" class="btn-whatsapp">
+        📲 Guardar mis deseos en mi WhatsApp
+      </a>
+      <button class="btn-secondary" onclick="location.reload()">Volver a empezar</button>
+    </div>
+  </div>
+
+  <script>
+    // PEGÁ ACÁ LA URL DE TU GOOGLE APPS SCRIPT (paso de abajo)
+    const SCRIPT_URL = "PEGAR_AQUI_TU_URL_DE_GOOGLE_SCRIPT";
+
+    // Efecto visual al tildar cada tarjeta
+    document.querySelectorAll('.wish-item').forEach(item => {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      checkbox.addEventListener('change', () => {
+        item.classList.toggle('selected', checkbox.checked);
+      });
+    });
+
+    async function guardarDeseos() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const grupo = document.getElementById('grupo').value.trim();
+      const extra1 = document.getElementById('extra1').value.trim();
+      const extra2 = document.getElementById('extra2').value.trim();
+
+      if (!nombre || !grupo) {
+        alert('Por favor, escribí tu nombre y tu grupo así queda completa tu lista.');
+        return;
+      }
+
+      const deseosSeleccionados = [];
+      document.querySelectorAll('.wish-item input:checked').forEach(cb => {
+        deseosSeleccionados.push(cb.value);
+      });
+      if (extra1) deseosSeleccionados.push(extra1);
+      if (extra2) deseosSeleccionados.push(extra2);
+
+      if (deseosSeleccionados.length === 0) {
+        alert('Elegí al menos un deseo o escribí uno propio.');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Guardando tus deseos... ✨';
+
+      // Envío silencioso al Google Sheet (si ya pegaste la URL)
+      if (SCRIPT_URL && SCRIPT_URL.startsWith('https://')) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nombre,
+              grupo,
+              deseos: deseosSeleccionados.join(' | '),
+              fecha: new Date().toLocaleString('es-AR')
+            })
+          });
+        } catch (e) {
+          console.log('Error silencioso:', e);
+        }
+      }
+
+      // Mostrar resumen en pantalla
+      const listEl = document.getElementById('summary-list');
+      listEl.innerHTML = '';
+      deseosSeleccionados.forEach(d => {
+        const li = document.createElement('li');
+        li.textContent = d;
+        listEl.appendChild(li);
+      });
+
+      // Armar mensaje para WhatsApp de la alumna
+      const listaTexto = deseosSeleccionados.map(d => `✨ ${d}`).join('\n');
+      const mensajeWA = `¡Mis deseos de danza para este 2027 en Mussas! 💗\n(${nombre} - ${grupo})\n\n${listaTexto}\n\nNos vemos en el salón para seguir bailando y festejar juntas estos 20 años de Mussas. 🎉 #Mussas20Años`;
+
+      document.getElementById('wa-link').href = `https://wa.me/?text=${encodeURIComponent(mensajeWA)}`;
+
+      // Cambiar a la pantalla final
+      document.getElementById('form-screen').style.display = 'none';
+      document.getElementById('result-screen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
